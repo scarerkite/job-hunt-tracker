@@ -1,0 +1,86 @@
+/* Form container - just centers things */
+.form-fields {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Each field is a box with space below it */
+.form-field {
+  margin-bottom: 20px;
+}
+
+/* Labels on top, bit of space below, slightly bold */
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* All inputs: full width, some padding, subtle border */
+.form-field input[type="text"],
+.form-field input[type="url"],
+.form-field input[type="number"],
+.form-field input[type="date"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 1em;
+  font-family: inherit;
+}
+
+/* When you click in a field, show it's active */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Checkboxes are different - side by side with label */
+.form-field.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-field.checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+.form-field.checkbox label {
+  margin: 0;
+}
+
+/* Buttons at the bottom */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Error messages */
+.errors {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.errors h3 {
+  margin: 0 0 8px 0;
+  color: #991b1b;
+  font-size: 1em;
+}
+
+.errors ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #991b1b;
+}
