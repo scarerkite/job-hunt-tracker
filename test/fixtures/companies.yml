@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  website: MyString
+  careers_url: MyString
+  favourite: false
+  last_checked_at: 2025-09-29 16:06:54
+  currently_hiring: false
+  job_spotted_at: 2025-09-29
+  glassdoor_rating: 9.99
+  tech_stack: MyString
+  size: MyString
+  remote: 1
+  why_interested: MyText
+  general_notes: MyText
+  application_notes: MyText
+
+two:
+  name: MyString
+  website: MyString
+  careers_url: MyString
+  favourite: false
+  last_checked_at: 2025-09-29 16:06:54
+  currently_hiring: false
+  job_spotted_at: 2025-09-29
+  glassdoor_rating: 9.99
+  tech_stack: MyString
+  size: MyString
+  remote: 1
+  why_interested: MyText
+  general_notes: MyText
+  application_notes: MyText
