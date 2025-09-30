@@ -6,7 +6,7 @@ Company.create!([
   {
     name: "Pixelforge Studios",
     website: "https://pixelforge.example",
-    careers_url: "https://pixelforge.example/careers",
+    careers_url: "https://google.com",
     favourite: true,
     currently_hiring: true,
     job_spotted_at: 2.days.ago,
@@ -20,7 +20,7 @@ Company.create!([
   {
     name: "DataStream Analytics",
     website: "https://datastream.example",
-    careers_url: "https://datastream.example/jobs",
+    careers_url: "https://google.com",
     favourite: true,
     last_checked_at: 1.week.ago,
     glassdoor_rating: 4.1,
@@ -32,7 +32,7 @@ Company.create!([
   {
     name: "CloudNest Technologies",
     website: "https://cloudnest.example",
-    careers_url: "https://cloudnest.example/careers",
+    careers_url: "https://google.com",
     last_checked_at: 3.days.ago,
     glassdoor_rating: 4.3,
     tech_stack: "Ruby on Rails, Vue.js, Redis",
@@ -43,7 +43,7 @@ Company.create!([
   {
     name: "Velocity Commerce",
     website: "https://velocitycommerce.example",
-    careers_url: "https://velocitycommerce.example/jobs",
+    careers_url: "https://google.com",
     currently_hiring: true,
     job_spotted_at: Date.today,
     glassdoor_rating: 3.8,
@@ -55,7 +55,7 @@ Company.create!([
   {
     name: "Brightwave Consulting",
     website: "https://brightwave.example",
-    careers_url: "https://brightwave.example/careers",
+    careers_url: "https://google.com",
     last_checked_at: 10.days.ago,
     glassdoor_rating: 4.5,
     tech_stack: "Ruby on Rails, React, GraphQL",
@@ -66,7 +66,7 @@ Company.create!([
   {
     name: "Meridian Financial",
     website: "https://meridianfin.example",
-    careers_url: "https://meridianfin.example/jobs",
+    careers_url: "https://google.com",
     glassdoor_rating: 3.9,
     tech_stack: "Ruby on Rails, Angular, PostgreSQL",
     size: "2000+",

@@ -30,7 +30,14 @@
         </div>
 
         <div class="company-actions">
-          <%= link_to "Check Now", "#", class: "button-primary" %>
+          <button 
+            data-controller="check-company"
+            data-action="click->check-company#check"
+            data-url="<%= check_company_path(company) %>"
+            data-careers-url="<%= company.careers_url %>"
+            class="button-primary">
+            Check Now
+          </button>
           <%= link_to "View Details", company_path(company), class: "button-secondary" %>
         </div>
       </div>

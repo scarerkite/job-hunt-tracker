@@ -18,6 +18,16 @@ class CompaniesController < ApplicationController
     end
   end
 
+  def check
+    @company = Company.find(params[:id])
+    if @company.update(last_checked_at: Time.current)
+      redirect_to root_path
+    else
+      flash[:error] = "Something went wrong"
+      redirect_to root_path
+    end
+  end
+
   private
 
   def company_params
