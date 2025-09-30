@@ -20,11 +20,11 @@ class CompaniesController < ApplicationController
 
   def check
     @company = Company.find(params[:id])
-    if @company.update(last_checked_at: Time.current)
-      redirect_to root_path
-    else
-      flash[:error] = "Something went wrong"
-      redirect_to root_path
+    @company.update(last_checked_at: Time.current)
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path }
     end
   end
 

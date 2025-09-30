@@ -3,44 +3,10 @@
     <h1>Job Hunt Tracker</h1>
     <%= link_to "Add Company", new_company_path, class: "button" %>
   </header>
-  <div class="companies-list">
-    <% @companies.each do |company| %>
-      <div class="company-card">
-        <div class="company-header">
-          <h2>
-            <% if company.favourite %>❤️<% end %>
-            <%= company.name %>
-          </h2>
-          <span class="last-checked">
-            <% if company.last_checked_at %>
-              Checked <%= time_ago_in_words(company.last_checked_at) %> ago
-            <% else %>
-              Never checked
-            <% end %>
-          </span>
-        </div>
-        
-        <div class="company-meta">
-          <% if company.currently_hiring %>
-            <span class="badge hiring">Hiring!</span>
-          <% end %>
-          <% if company.glassdoor_rating %>
-            <span class="rating">⭐ <%= company.glassdoor_rating %></span>
-          <% end %>
-        </div>
 
-        <div class="company-actions">
-          <button 
-            data-controller="check-company"
-            data-action="click->check-company#check"
-            data-url="<%= check_company_path(company) %>"
-            data-careers-url="<%= company.careers_url %>"
-            class="button-primary">
-            Check Now
-          </button>
-          <%= link_to "View Details", company_path(company), class: "button-secondary" %>
-        </div>
-      </div>
+  <div class="companies-list" id="companies-list">
+    <% @companies.each do |company| %>
+      <%= render "company_card", company: company %>
     <% end %>
   </div>
 </div>
