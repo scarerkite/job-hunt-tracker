@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resources :companies do
     member do
       post :check
+      patch :toggle_favourite
     end
   end
 end

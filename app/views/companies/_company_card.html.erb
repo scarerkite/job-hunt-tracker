@@ -3,7 +3,6 @@
 <div class="company-card">
   <div class="company-header">
     <h2>
-      <% if company.favourite %>❤️<% end %>
       <%= company.name %>
     </h2>
     <span class="last-checked">
@@ -12,6 +11,16 @@
       <% else %>
         Never checked
       <% end %>
+    </span>
+     <span class="favourite">
+      <button 
+        data-controller="toggle-favourite"
+        data-action="click->toggle-favourite#toggle"
+        data-url="<%= toggle_favourite_company_path(company) %>"
+        class="favourite-toggle <%= 'is-favourite' if company.favourite %>"
+        type="button">
+        <%= company.favourite ? "❤️" : "🤍" %>
+      </button>
     </span>
   </div>
   

@@ -28,6 +28,16 @@ class CompaniesController < ApplicationController
     end
   end
 
+  def toggle_favourite
+    @company = Company.find(params[:id])
+    @company.update(favourite: !@company.favourite)
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path }
+    end
+  end
+
   private
 
   def company_params

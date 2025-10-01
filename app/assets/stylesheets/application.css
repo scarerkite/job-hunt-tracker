@@ -84,3 +84,17 @@ header {
   background: #dcfce7;
   color: #166534;
 }
+
+.favourite-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 0;
+  margin-right: 8px;
+  transition: transform 0.2s;
+}
+
+.favourite-toggle:hover {
+  transform: scale(1.2);
+}
