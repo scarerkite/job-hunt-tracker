@@ -1,0 +1,85 @@
+<%= turbo_frame_tag "company_sidebar" do %>
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h2><%= @company.name %></h2>
+      <%= link_to "✕", root_path, class: "close-button", data: { turbo_frame: "company_sidebar" } %>
+    </div>
+    
+    <div class="sidebar-body">
+      <!-- Company Quick Info -->
+      <div class="company-info-grid">
+        <div class="info-item">
+          <span class="info-label">Tech Stack</span>
+          <span class="info-value"><%= @company.tech_stack || "—" %></span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Company Size</span>
+          <span class="info-value"><%= @company.size || "—" %></span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Remote Policy</span>
+          <span class="info-value"><%= @company.remote&.humanize || "—" %></span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Glassdoor</span>
+          <span class="info-value">
+            <% if @company.glassdoor_rating %>
+              ⭐ <%= @company.glassdoor_rating %>
+            <% else %>
+              —
+            <% end %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="sidebar-links">
+        <%= link_to @company.website, @company.website, target: "_blank", rel: "noopener", class: "sidebar-link" %>
+        <%= link_to @company.careers_url, @company.careers_url, target: "_blank", rel: "noopener", class: "sidebar-link sidebar-link-primary" %>
+      </div>
+
+      <!-- Notes Sections -->
+      <div class="notes-section notes-section-purple">
+        <div class="notes-header">
+          <h3>💡 Why Interested</h3>
+        </div>
+        <div class="notes-content">
+          <% if @company.why_interested.present? %>
+            <p><%= simple_format(@company.why_interested) %></p>
+          <% else %>
+            <p class="empty-state">No notes yet. What makes this company interesting?</p>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="notes-section notes-section-blue">
+        <div class="notes-header">
+          <h3>📝 General Notes</h3>
+        </div>
+        <div class="notes-content">
+          <% if @company.general_notes.present? %>
+            <p><%= simple_format(@company.general_notes) %></p>
+          <% else %>
+            <p class="empty-state">No general notes yet.</p>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="notes-section notes-section-green">
+        <div class="notes-header">
+          <h3>📄 Application Notes</h3>
+        </div>
+        <div class="notes-content">
+          <% if @company.application_notes.present? %>
+            <p><%= simple_format(@company.application_notes) %></p>
+          <% else %>
+            <p class="empty-state">No application notes yet.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

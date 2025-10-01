@@ -42,6 +42,8 @@
       class="button-primary">
       Check Now
     </button>
-    <%= link_to "View Details", company_path(company), class: "button-secondary" %>
+    <%= link_to "View Details", company_path(company),
+        class: "button-secondary",
+        data: { turbo_frame: "company_sidebar" } %>
   </div>
 </div>

@@ -9,5 +9,9 @@
       <%= render "company_card", company: company %>
     <% end %>
   </div>
+
+  <%= turbo_frame_tag "company_sidebar", class: "sidebar" do %>
+    <!-- Sidebar content will load here -->
+  <% end %>
 </div>
 
