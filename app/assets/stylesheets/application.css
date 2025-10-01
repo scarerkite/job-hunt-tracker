@@ -23,6 +23,7 @@ header {
 }
 
 .company-card {
+  position: relative;
   background: white;
   padding: 20px;
   border-radius: 8px;
@@ -31,19 +32,31 @@ header {
 
 .company-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* pushes h2 left, .company-info right */
   align-items: start;
   margin-bottom: 12px;
+}
+
+.company-right {
+  display: flex;
+  flex-direction: column; /* stacks heart and last-checked vertically */
+  align-items: flex-end; /* aligns them to the right */
+  gap: 4px;
+  position: absolute;
+  top: 20px;
+  right: 20px; 
 }
 
 .company-header h2 {
   margin: 0;
   font-size: 1.3em;
+  padding-right: 100px;
 }
 
 .last-checked {
   color: #666;
   font-size: 0.9em;
+  text-align: right;
 }
 
 .company-actions {
@@ -89,12 +102,15 @@ header {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.2em;
+  font-size: 1.5em;
   padding: 0;
-  margin-right: 8px;
   transition: transform 0.2s;
 }
 
 .favourite-toggle:hover {
   transform: scale(1.2);
+}
+
+.favourite {
+  justify-content: flex-end;
 }

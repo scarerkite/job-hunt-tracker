@@ -2,26 +2,26 @@
 
 <div class="company-card">
   <div class="company-header">
-    <h2>
-      <%= company.name %>
-    </h2>
-    <span class="last-checked">
-      <% if company.last_checked_at %>
-        Checked <%= time_ago_in_words(company.last_checked_at) %> ago
-      <% else %>
-        Never checked
-      <% end %>
-    </span>
-     <span class="favourite">
+    <h2><%= company.name %></h2>
+    
+    <div class="company-right">
       <button 
         data-controller="toggle-favourite"
         data-action="click->toggle-favourite#toggle"
         data-url="<%= toggle_favourite_company_path(company) %>"
-        class="favourite-toggle <%= 'is-favourite' if company.favourite %>"
+        class="favourite-toggle"
         type="button">
         <%= company.favourite ? "❤️" : "🤍" %>
       </button>
-    </span>
+      
+      <div class="last-checked">
+        <% if company.last_checked_at %>
+          Checked <%= time_ago_in_words(company.last_checked_at) %> ago
+        <% else %>
+          Never checked
+        <% end %>
+      </div>
+    </div>
   </div>
   
   <div class="company-meta">
