@@ -1,0 +1,19 @@
+<%= turbo_frame_tag "#{@field}_frame" do %>
+  <%= form_with model: @company, data: { turbo_frame: "#{@field}_frame" } do |f| %>
+    <div class="notes-section notes-section-edit">
+      <div class="notes-header">
+        <h3>Editing...</h3>
+      </div>
+      <div class="notes-content">
+        <%= f.text_area @field, rows: 8, class: "notes-textarea" %>
+        
+        <div class="notes-actions">
+          <%= f.submit "Save", class: "button-primary" %>
+          <%= link_to "Cancel", company_path(@company), 
+              class: "button-secondary",
+              data: { turbo_frame: "#{@field}_frame" } %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

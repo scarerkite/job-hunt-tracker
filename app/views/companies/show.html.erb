@@ -42,44 +42,19 @@
       </div>
 
       <!-- Notes Sections -->
-      <div class="notes-section notes-section-purple">
-        <div class="notes-header">
-          <h3>💡 Why Interested</h3>
-        </div>
-        <div class="notes-content">
-          <% if @company.why_interested.present? %>
-            <p><%= simple_format(@company.why_interested) %></p>
-          <% else %>
-            <p class="empty-state">No notes yet. What makes this company interesting?</p>
-          <% end %>
-        </div>
-      </div>
-      
-      <div class="notes-section notes-section-blue">
-        <div class="notes-header">
-          <h3>📝 General Notes</h3>
-        </div>
-        <div class="notes-content">
-          <% if @company.general_notes.present? %>
-            <p><%= simple_format(@company.general_notes) %></p>
-          <% else %>
-            <p class="empty-state">No general notes yet.</p>
-          <% end %>
-        </div>
-      </div>
-      
-      <div class="notes-section notes-section-green">
-        <div class="notes-header">
-          <h3>📄 Application Notes</h3>
-        </div>
-        <div class="notes-content">
-          <% if @company.application_notes.present? %>
-            <p><%= simple_format(@company.application_notes) %></p>
-          <% else %>
-            <p class="empty-state">No application notes yet.</p>
-          <% end %>
-        </div>
-      </div>
+      <%= render "notes_display", 
+          company: @company, 
+          field: :general_notes, 
+          title: "General Notes", 
+          icon: "📝", 
+          color: "blue" %>
+
+      <%= render "notes_display", 
+          company: @company, 
+          field: :application_notes, 
+          title: "Application Notes", 
+          icon: "📄", 
+          color: "green" %>
     </div>
   </div>
 <% end %>

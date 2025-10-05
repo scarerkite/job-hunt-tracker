@@ -1,0 +1,15 @@
+<%= turbo_stream.replace "#{params[:company].keys.find { |k| k.ends_with?('notes') }}_frame" do %>
+  <% 
+    field = params[:company].keys.find { |k| k.ends_with?('notes') }
+    config = {
+      'general_notes' => { title: 'General Notes', icon: '📝', color: 'blue' },
+      'application_notes' => { title: 'Application Notes', icon: '📄', color: 'green' }
+    }
+  %>
+  <%= render "notes_display", 
+      company: @company, 
+      field: field.to_sym,
+      title: config[field][:title],
+      icon: config[field][:icon],
+      color: config[field][:color] %>
+<% end %>

@@ -11,6 +11,11 @@ class CompaniesController < ApplicationController
     @company = Company.find(params[:id])
   end
 
+  def edit_notes
+    @company = Company.find(params[:id])
+    @field = params[:field]
+  end
+
   def create
     @company = Company.new(company_params)
     if @company.save
@@ -42,13 +47,26 @@ class CompaniesController < ApplicationController
     end
   end
 
+  def update
+    @company = Company.find(params[:id])
+
+    if @company.update(company_params)
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to @company, notice: "Company updated successfully!" }
+      end
+    else
+      render :edit_notes, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def company_params
     params.require(:company).permit(
       :name, :website, :careers_url, :favourite, :currently_hiring,
       :job_spotted_at, :glassdoor_rating, :tech_stack, :size, :remote,
-      :why_interested, :general_notes, :application_notes
+      :general_notes, :application_notes
     )
   end
 end

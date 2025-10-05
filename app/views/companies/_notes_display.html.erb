@@ -1,0 +1,19 @@
+<%# locals: (company:, field:, title:, icon:, color:) %>
+
+<%= turbo_frame_tag "#{field}_frame" do %>
+  <div class="notes-section notes-section-<%= color %>">
+    <div class="notes-header">
+      <h3><%= icon %> <%= title %></h3>
+      <%= link_to "Edit", edit_notes_company_path(company, field: field), 
+          class: "edit-link",
+          data: { turbo_frame: "#{field}_frame" } %>
+    </div>
+    <div class="notes-content">
+      <% if company.send(field).present? %>
+        <p><%= simple_format(company.send(field)) %></p>
+      <% else %>
+        <p class="empty-state">No notes yet.</p>
+      <% end %>
+    </div>
+  </div>
+<% end %>

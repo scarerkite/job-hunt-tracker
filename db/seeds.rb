@@ -14,7 +14,6 @@ Company.create!([
     tech_stack: "Ruby on Rails, React, PostgreSQL",
     size: "200-500",
     remote: :remote_option,
-    why_interested: "Creative tech company, good engineering culture",
     general_notes: "Known for flexible work arrangements"
   },
   {
@@ -26,8 +25,7 @@ Company.create!([
     glassdoor_rating: 4.1,
     tech_stack: "Ruby on Rails, Python, Kafka",
     size: "500-1000",
-    remote: :hybrid,
-    why_interested: "Interesting data problems at scale"
+    remote: :hybrid
   },
   {
     name: "CloudNest Technologies",
@@ -36,9 +34,7 @@ Company.create!([
     last_checked_at: 3.days.ago,
     glassdoor_rating: 4.3,
     tech_stack: "Ruby on Rails, Vue.js, Redis",
-    size: "50-100",
-    remote: :fully_remote,
-    why_interested: "Small team, fully remote, modern stack"
+    size: "50-100"
   },
   {
     name: "Velocity Commerce",
@@ -49,8 +45,7 @@ Company.create!([
     glassdoor_rating: 3.8,
     tech_stack: "Ruby on Rails, Hotwire, Tailwind",
     size: "1000+",
-    remote: :office,
-    why_interested: "E-commerce at scale, good benefits mentioned"
+    remote: :office
   },
   {
     name: "Brightwave Consulting",
@@ -61,7 +56,7 @@ Company.create!([
     tech_stack: "Ruby on Rails, React, GraphQL",
     size: "20-50",
     remote: :remote_option,
-    why_interested: "Consultancy with varied projects, mentorship focus"
+    general_notes: "Consultancy with varied projects, mentorship focus"
   },
   {
     name: "Meridian Financial",
@@ -71,7 +66,7 @@ Company.create!([
     tech_stack: "Ruby on Rails, Angular, PostgreSQL",
     size: "2000+",
     remote: :hybrid,
-    why_interested: "Fintech sector, stable company"
+    general_notes: "Fintech sector, stable company"
   }
 ])
 

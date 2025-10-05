@@ -12,7 +12,6 @@ one:
   tech_stack: MyString
   size: MyString
   remote: 1
-  why_interested: MyText
   general_notes: MyText
   application_notes: MyText
 
@@ -28,6 +27,5 @@ two:
   tech_stack: MyString
   size: MyString
   remote: 1
-  why_interested: MyText
   general_notes: MyText
   application_notes: MyText
