@@ -1,0 +1,12 @@
+<%= turbo_frame_tag "company_sidebar" do %>
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h2>Edit Company</h2>
+      <%= link_to "✕", company_path(@company), class: "close-button", data: { turbo_frame: "company_sidebar" } %>
+    </div>
+    
+    <div class="sidebar-body">
+      <%= render "form", company: @company %>
+    </div>
+  </div>
+<% end %>

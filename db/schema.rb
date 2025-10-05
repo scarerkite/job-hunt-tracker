@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_29_150654) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_05_134246) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,7 +26,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_29_150654) do
     t.string "tech_stack"
     t.string "size"
     t.integer "remote", default: 0
-    t.text "why_interested"
     t.text "general_notes"
     t.text "application_notes"
     t.datetime "created_at", null: false

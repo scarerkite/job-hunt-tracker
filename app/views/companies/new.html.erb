@@ -1,84 +1,12 @@
-<div class="container">
-  <h1>Add New Company</h1>
-
-  <%= form_with model: @company do |f| %>
-    <% if @company.errors.any? %>
-      <div class="errors">
-        <h3><%= pluralize(@company.errors.count, "error") %> prevented this company from being saved:</h3>
-        <ul>
-          <% @company.errors.each do |error| %>
-            <li><%= error.full_message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-
-    <div class="form-fields">
-      <div class="form-field">
-        <%= f.label :name %>
-        <%= f.text_field :name, placeholder: "Acme Corp" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :website %>
-        <%= f.url_field :website, placeholder: "https://example.com" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :careers_url, "Careers page" %>
-        <%= f.url_field :careers_url, placeholder: "https://example.com/careers" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :tech_stack %>
-        <%= f.text_field :tech_stack, placeholder: "Ruby, React, PostgreSQL" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :size, "Company size" %>
-        <%= f.text_field :size, placeholder: "50-200 employees" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :remote, "Remote policy" %>
-        <%= f.select :remote, Company.remotes.keys.map { |k| [k.humanize, k] }, { include_blank: "Select..." } %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :glassdoor_rating %>
-        <%= f.number_field :glassdoor_rating, min: 0, max: 5, step: 0.1, placeholder: "4.2" %>
-      </div>
-
-      <div class="form-field checkbox">
-        <%= f.check_box :favourite %>
-        <%= f.label :favourite, "Mark as favourite" %>
-      </div>
-
-      <div class="form-field checkbox">
-        <%= f.check_box :currently_hiring %>
-        <%= f.label :currently_hiring, "Currently hiring" %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :job_spotted_at, "Job spotted on" %>
-        <%= f.date_field :job_spotted_at %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :general_notes %>
-        <%= f.text_area :general_notes, rows: 3 %>
-      </div>
-
-      <div class="form-field">
-        <%= f.label :application_notes %>
-        <%= f.text_area :application_notes, rows: 3 %>
-      </div>
-
-      <div class="form-actions">
-        <%= f.submit "Add Company", class: "button-primary" %>
-        <%= link_to "Cancel", root_path, class: "button-secondary" %>
-      </div>
+<%= turbo_frame_tag "company_sidebar" do %>
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h2>Add New Company</h2>
+      <%= link_to "✕", root_path, class: "close-button", data: { turbo_frame: "company_sidebar" } %>
     </div>
     
-  <% end %>
-</div>
+    <div class="sidebar-body">
+      <%= render "form", company: @company %>
+    </div>
+  </div>
+<% end %>

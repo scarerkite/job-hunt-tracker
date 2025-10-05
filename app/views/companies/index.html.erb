@@ -1,7 +1,7 @@
 <div class="container">
   <header>
     <h1>Job Hunt Tracker</h1>
-    <%= link_to "Add Company", new_company_path, class: "button" %>
+    <%= link_to "Add Company", new_company_path, class: "button", data: { turbo_frame: "company_sidebar" } %>
   </header>
 
   <div class="companies-list" id="companies-list">
