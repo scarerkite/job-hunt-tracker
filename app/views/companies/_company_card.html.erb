@@ -26,8 +26,30 @@
   
   <div class="company-meta">
     <% if company.currently_hiring %>
-      <span class="badge hiring">Hiring!</span>
+      <button
+        data-controller="toggle-hiring"
+        data-action="click->toggle-hiring#toggle"
+        data-url="<%= toggle_hiring_company_path(company) %>"
+        class="badge hiring"
+        type="button"
+        title="Click to mark as not hiring">
+        Hiring! ✓
+      </button>
+      <% if company.job_spotted_at %>
+        <span class="job-spotted">Spotted <%= time_ago_in_words(company.job_spotted_at) %> ago</span>
+      <% end %>
+    <% else %>
+      <button
+        data-controller="toggle-hiring"
+        data-action="click->toggle-hiring#toggle"
+        data-url="<%= toggle_hiring_company_path(company) %>"
+        class="badge not-hiring"
+        type="button"
+        title="Click to mark as hiring">
+        Not Hiring
+      </button>
     <% end %>
+    
     <% if company.glassdoor_rating %>
       <span class="rating">⭐ <%= company.glassdoor_rating %></span>
     <% end %>

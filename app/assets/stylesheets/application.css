@@ -91,11 +91,33 @@ header {
   border-radius: 4px;
   font-size: 0.85em;
   font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
 .badge.hiring {
   background: #dcfce7;
   color: #166534;
+}
+
+.badge.hiring:hover {
+  background: #bbf7d0;
+}
+
+.badge.not-hiring {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.badge.not-hiring:hover {
+  background: #e5e7eb;
+}
+
+.job-spotted {
+  font-size: 0.85em;
+  color: #166534;
+  font-weight: 500;
 }
 
 .favourite-toggle {

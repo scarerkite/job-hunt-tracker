@@ -1,0 +1,5 @@
+<%= turbo_stream.update "companies-list" do %>
+  <% Company.sorted_for_list.each do |company| %>
+    <%= render "company_card", company: company %>
+  <% end %>
+<% end %>

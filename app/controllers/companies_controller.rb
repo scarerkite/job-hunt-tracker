@@ -47,6 +47,21 @@ class CompaniesController < ApplicationController
     end
   end
 
+  def toggle_hiring
+    @company = Company.find(params[:id])
+
+    if @company.currently_hiring
+      @company.update(currently_hiring: false, job_spotted_at: nil)
+    else
+      @company.update(currently_hiring: true, job_spotted_at: Date.today)
+    end
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path }
+    end
+  end
+
   def update
     @company = Company.find(params[:id])
 
