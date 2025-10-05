@@ -42,8 +42,8 @@
 
       <!-- Links -->
       <div class="sidebar-links">
-        <%= link_to @company.website, @company.website, target: "_blank", rel: "noopener", class: "sidebar-link" %>
-        <%= link_to @company.careers_url, @company.careers_url, target: "_blank", rel: "noopener", class: "sidebar-link sidebar-link-primary" %>
+        <%= link_to @company.website, sanitize_url(@company.website), target: "_blank", rel: "noopener", class: "sidebar-link" %>
+        <%= link_to @company.careers_url, sanitize_url(@company.careers_url), target: "_blank", rel: "noopener", class: "sidebar-link sidebar-link-primary" %>
       </div>
 
       <!-- Notes Sections -->
